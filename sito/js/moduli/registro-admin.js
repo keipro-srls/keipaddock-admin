@@ -28,6 +28,7 @@ import controlRoom from './admin/control-room.js';
 import approvazioni from './admin/approvazioni.js';
 import professionistiDir from './admin/professionisti.js';
 import richiestePiste from './admin/richieste-piste.js';
+import contrattiPaddocker from './admin/contratti-paddocker.js';
 import { h, ICONE } from '../core/ui.js';
 import { ICONE_KP } from './admin/_kp.js';
 import { CONFIG } from '../config.js';
@@ -41,7 +42,7 @@ const g = (m, gruppo, titolo) => ({ ...m, gruppo, titolo: titolo || m.titolo });
 
 export const MODULI_ADMIN = [
   controlRoom, approvazioni, ecosistema, g(home, undefined, 'Decisioni'),
-  persone, g(partner, 'Persone', 'Circuiti'), professionistiDir, richiestePiste,
+  persone, g(partner, 'Persone', 'Circuiti'), professionistiDir, richiestePiste, contrattiPaddocker,
   soldi, g(economia, 'Soldi', 'Gare e KeiPaddock'), resaPisteSez, g(calendarioPagamenti, 'Soldi'), prezzi,
   social, g(comunicazioni, 'Comunicazione'), sagome, ...MODULI_KLP, ikbCircuiti, preventivi,
   squadra, g(operativita, 'Sistema'), g(catalogo, 'Sistema'), g(conformita, 'Sistema'), g(configurazione, 'Sistema'),
@@ -60,7 +61,7 @@ const AREE_DASHBOARD = [
   { id: 'b2', n: '2', titolo: 'Prodotti e Hardware', breve: 'Prodotti', icona: ICONE.catalogo,
     sezioni: [['klp-oggi', 'KartLab Pro'], ['klp-piste', 'Piste e gare'], ['klp-tecnica', 'Telai, motori e sistema'], ['ikb-circuiti', 'KeiPaddock e Manager'], ['catalogo', 'Catalogo']] },
   { id: 'b3', n: '3', titolo: 'Partner e Commerciale', breve: 'Piste', icona: ICONE.partner,
-    sezioni: [['partner', 'Piste e partner'], ['persone', 'Programma piste'], ['professionisti-dir', 'Professionisti'], ['richieste-piste', 'Richieste delle piste'], ['prezzi', 'Piani e prezzi'], ['sagome', 'QR, roll-up e banner']] },
+    sezioni: [['partner', 'Piste e partner'], ['persone', 'Programma piste'], ['professionisti-dir', 'Professionisti'], ['richieste-piste', 'Richieste delle piste'], ['contratti-paddocker', 'Contratti Paddocker'], ['prezzi', 'Piani e prezzi'], ['sagome', 'QR, roll-up e banner']] },
   { id: 'b4', n: '4', titolo: 'Piloti, Comunicazioni, Marketing ed Eventi', breve: 'Messaggi', icona: ICONE_KP.social,
     sezioni: [['klp-persone', 'Piloti e team'], ['klp-comunicazione', 'Posta e messaggi'], ['comunicazioni', 'Avvisi e libreria'], ['social', 'Social'], ['klp-sito', 'Sito e blog']] },
   { id: 'b5', n: '5', titolo: 'Configurazione, Sicurezza, Legale e Privacy', breve: 'Sistema', icona: ICONE_KP.squadra,
@@ -72,7 +73,7 @@ const AREE_DASHBOARD = [
    Manager come amministratore, richieste, professionisti, catalogo KeiPRO, QR e grafica, resoconti economici per pista. */
 const AREE_PISTE = [
   { id: 'p1', n: '1', titolo: 'Piste', breve: 'Piste', icona: ICONE.partner,
-    sezioni: [['ikb-circuiti', 'Piste, servizi e nuovi profili'], ['partner', 'Contratti e stato'], ['richieste-piste', 'Richieste delle piste'], ['sagome', 'QR, roll-up e banner']] },
+    sezioni: [['ikb-circuiti', 'Piste, servizi e nuovi profili'], ['partner', 'Contratti e stato'], ['contratti-paddocker', 'Contratti Paddocker'], ['richieste-piste', 'Richieste delle piste'], ['sagome', 'QR, roll-up e banner']] },
   { id: 'p2', n: '2', titolo: 'Servizi ed eventi KeiPRO', breve: 'Servizi', icona: ICONE.catalogo,
     sezioni: [['catalogo', 'Catalogo dei servizi'], ['professionisti-dir', 'Professionisti']] },
   { id: 'p3', n: '3', titolo: 'Resoconti economici', breve: 'Soldi', icona: ICONE_KP.soldi,

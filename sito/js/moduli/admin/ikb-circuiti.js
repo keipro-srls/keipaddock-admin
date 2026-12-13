@@ -12,6 +12,7 @@ import * as L from '../../core/kartlab-lettura.js';
 import * as RM from '../../core/remoto.js';
 import { testa, riquadri, num } from './_kp.js';
 import { graficaPista } from './sagome.js';
+import { bloccoScheda as contrattiPista } from './contratti-paddocker.js';   // CONTRATTI-PADDOCKER-01
 
 const ICONA = 'M4 20V8l8-5 8 5v12M9 20v-6h6v6';
 const st = { dati: null, inCorso: false, errore: '', esito: '', nuovo: false, err: '', invio: false, piste: null, q: '', pubblici: {} };
@@ -190,6 +191,7 @@ function schedaCircuito(c, x, d, puo) {
       rentalPista(c, x, d, reale, mod('rental') === 'attivo')),
     apriNelManager(c, x, d.demo, puo),
     condizioni(c, x, d.demo),
+    contrattiPista(c, x),
     grafica(c, x),
     h('p', { class: 'piccolo' }, 'Listino, orari e pagina su KeiPaddock si configurano nel Manager della pista: la Direzione ci entra come amministratore, il gestore con i permessi «catalogo» e «prezzi» (le sue voci nuove le approvi in Catalogo).'),
     eliminaPista(c, x, reale, perimetro));
