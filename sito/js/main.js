@@ -172,6 +172,18 @@ function voceNav(m, attiva, href, conta) {
     conta && conta.n ? h('span', { class: 'conta ' + (conta.lvl >= 3 ? 'stop' : conta.lvl === 2 ? 'warn' : '') }, String(conta.n)) : null);
 }
 
+// ADMIN-PISTE-01b (Salvo, 13/12/2026 10:47: «fallo comunicare con dashboard»): stesso database, quindi ogni cambio fatto in
+// admin.keipaddock.com si vede subito nella Dashboard e viceversa; in più un collegamento diretto fra i due indirizzi.
+function ponteAdmin(area) {
+  if (area !== 'admin' || !sessione || !ruoloInternoValido(sessione.interno)) return null;
+  const suAdmin = CONFIG.variante === 'piste';
+  if (!suAdmin && !vedeSezioneAdmin(sessione, 'ikb-circuiti')) return null;
+  const qui = typeof location !== 'undefined' ? location.search : '';
+  const href = suAdmin ? (REALE ? 'https://dashboard.keipaddock.com/#/admin/control-room' : location.pathname + qui.replace(/[?&]piste=1/, '').replace(/^&/, '?') + '#/admin/control-room')
+    : (REALE ? 'https://admin.keipaddock.com/#/admin/ikb-circuiti' : location.pathname + (qui ? qui + '&' : '?') + 'piste=1#/admin/ikb-circuiti');
+  return h('a', { class: 'ponte', href, 'data-ponte': suAdmin ? 'dashboard' : 'admin' }, icona(ICONE.partner), h('span', { class: 'pt' }, suAdmin ? 'Dashboard dell’ecosistema' : 'Gestione piste (Admin)'));
+}
+
 function contatori() {
   if (!vedeSezioneAdmin(sessione, 'home') || REALE) return {};   // i conteggi della Home sono ancora dimostrativi
   const lv = { dec: 1, warn: 2, sec: 3, stop: 4 };
@@ -257,6 +269,7 @@ function disegna() {
     area === 'partner' && ctxPartner ? h('div', { class: 'gruppo-et' }, F.nomePartner(pid)) : null,
     voci.filter(v => !v.m.nascosta).map((v, i, l) => [v.m.gruppo && (i === 0 || l[i - 1].m.gruppo !== v.m.gruppo) ? h('div', { class: 'gruppo-et' }, t(v.m.gruppo)) : null, voceNav(v.m, v.m.id === attiva || (v.m.id === 'prenotazioni' && attiva === 'nuova'), v.href, v.conta)]),
     altriGestionali(area, pid),
+    ponteAdmin(area),
     h('div', { class: 'chi' }, h('span', { class: 'ini', 'aria-hidden': 'true' }, chiN.ini),
       h('span', { class: 't' }, h('b', { stile: 'font-weight:600' }, chiN.nome), h('br'), h('span', null, chiN.sotto || '')),
       h('button', { class: 'btn-testo lingua', onClick: () => { const att = LINGUE.filter(l => l.attiva); const i = att.findIndex(l => l.id === lingua()); cambiaLingua(att[(i + 1) % att.length].id); disegna(); }, 'aria-label': lingua().toUpperCase() + ' · lingua dell’interfaccia: ' + (LINGUE.find(l => l.id === lingua()) || {}).nome + '. Cambia lingua', title: t('Lingua') }, lingua().toUpperCase()),
